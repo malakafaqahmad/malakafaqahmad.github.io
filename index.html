@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="green">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Afaq Ahmad - AI/ML Researcher & Builder specializing in quantitative analysis, high-performance computing, and agentic systems.">
+    <title>Afaq Ahmad | AI/ML & Quant Researcher</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Elements -->
+    <canvas id="quantCanvas"></canvas>
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- HUD Header / Navbar -->
+    <header class="hud-header">
+        <div class="hud-logo">
+            <span class="pulse-indicator"></span>
+            <span class="system-status">AFAQ_AHMAD // SYS_ACTIVE</span>
+        </div>
+        <div class="hud-stats">
+            <span class="stat-item"><span class="label">OS:</span> <span class="val">AF-LINUX-v3.5</span></span>
+            <span class="stat-item"><span class="label">SWARM:</span> <span class="val text-glow">ONLINE</span></span>
+            <span class="stat-item"><span class="label">LATENCY:</span> <span id="ping-val" class="val">14ms</span></span>
+            <span class="stat-item"><span class="label">SEC:</span> <span class="val text-secure">SHIELDED</span></span>
+        </div>
+        <nav class="hud-nav">
+            <ul>
+                <li><a href="#about" class="nav-link">> ABOUT</a></li>
+                <li><a href="#dashboard" class="nav-link">> LIVE_MONITOR</a></li>
+                <li><a href="#projects" class="nav-link">> PROJECTS</a></li>
+                <li><a href="#experience" class="nav-link">> EXPERIENCE</a></li>
+                <li><a href="#skills" class="nav-link">> SKILLS</a></li>
+                <li><a href="#contact" class="nav-link">> CONTACT</a></li>
+            </ul>
+        </nav>
+        <div class="header-controls">
+            <div class="bg-selector">
+                <span class="selector-label">> BG:</span>
+                <select id="bg-select" onchange="changeBackgroundMode(this.value)">
+                    <option value="particles">Constellation</option>
+                    <option value="matrix">Digital Rain</option>
+                    <option value="synapse">Synaptic Pulses</option>
+                    <option value="stars">Cyber Starfield</option>
+                    <option value="hexgrid">Hexagonal Hive</option>
+                    <option value="sine-wave">Binary Sine Ocean</option>
+                    <option value="dna">DNA Helix Sequence</option>
+                </select>
+            </div>
+            <div class="theme-selector">
+                <span class="selector-label">> THEME:</span>
+                <button class="theme-tab-btn green-tab-btn active" onclick="setTheme('green')">MATRIX</button>
+                <button class="theme-tab-btn cyan-tab-btn" onclick="setTheme('cyan')">CYBER</button>
+                <button class="theme-tab-btn amber-tab-btn" onclick="setTheme('amber')">AMBER</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- HERO / SYS_INFO SECTION -->
+        <section id="hero" class="dashboard-widget grid-col-2">
+            <div class="widget-header">
+                <span class="window-title">SYS_INIT.SH // GREETINGS</span>
+                <span class="window-control"><span class="dot-btn red"></span><span class="dot-btn yellow"></span><span class="dot-btn green"></span></span>
+            </div>
+            <div class="widget-body hero-grid">
+                <div class="hero-left">
+                    <h1 class="glitch" data-text="AFAQ AHMAD">AFAQ AHMAD</h1>
+                    <h2 id="typewriter" class="sub-role">> AI/ML Researcher & Builder_</h2>
+                    <div class="terminal-intro">
+                        <p class="prompt-line"><span class="prompt-prefix">user@afaq:~$</span> cat summary.txt</p>
+                        <p class="summary-text">> Architect of autonomous intelligence and high-speed quantitative algorithms. Specializing in high-performance computing, multi-agent frameworks, and advanced agentic RAG structures. Bridging the gap between GPU acceleration and robust, clinical-grade intelligence networks.</p>
+                    </div>
+                </div>
+                <div class="hero-right flex-col-center">
+                    <div class="system-hud-card">
+                        <div class="hud-card-row">
+                            <span class="hud-label">COGNITIVE ENG:</span>
+                            <span class="hud-value">LLMs / Agentic Swarms</span>
+                        </div>
+                        <div class="hud-card-row">
+                            <span class="hud-label">PARALLEL ARCH:</span>
+                            <span class="hud-value">CUDA C / OpenMP / GPGPU</span>
+                        </div>
+                        <div class="hud-card-row">
+                            <span class="hud-label">CLINICAL AI:</span>
+                            <span class="hud-value">MedGemma / Clinical LLMs</span>
+                        </div>
+                        <div class="hud-card-row">
+                            <span class="hud-label">OS LEVEL:</span>
+                            <span class="hud-value">Linux System Engineering</span>
+                        </div>
+                    </div>
+                    <div class="shortcut-tip">
+                        <span class="tip-prefix">TIP:</span> Scroll down or type commands in the <a href="#terminal-cli" class="terminal-link">interactive CLI</a> below!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE DASHBOARD MONITOR -->
+        <section id="dashboard">
+            <!-- WIDGET: QUANT TRADING SIMULATION -->
+            <div class="dashboard-widget">
+                <div class="widget-header">
+                    <span class="window-title">NEO_CHART_AGENT // LIVE_MARKET_FEED</span>
+                    <span class="window-control">
+                        <span class="status-indicator live-pulse">SIMULATING</span>
+                        <span class="dot-btn red"></span>
+                    </span>
+                </div>
+                <div class="widget-body quant-layout-split">
+                    <canvas id="synapseBridgeCanvas"></canvas>
+                    <div class="quant-chart-column">
+                        <div class="chart-container">
+                            <canvas id="tradingChart"></canvas>
+                        </div>
+                        <div class="chart-stats">
+                            <div class="stat-box">
+                                <div class="stat-lbl">ASSET</div>
+                                <div class="stat-val text-glow" id="chart-asset">BTC/USD</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-lbl">PRICE</div>
+                                <div class="stat-val" id="chart-price">$68,245.50</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-lbl">SIGNAL</div>
+                                <div class="stat-val" id="chart-signal">HOLD</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-lbl">PROBABILITY</div>
+                                <div class="stat-val" id="chart-prob">87.5%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quant-engine-column">
+                        <div class="engine-card">
+                            <span class="engine-card-header">// SYSTEM_AGENT_DECISIONS</span>
+                            
+                            <div class="engine-spec-row">
+                                <span class="spec-label">RL_QUANT_AGENT:</span>
+                                <span class="spec-val" id="rl-decision">COMPUTING...</span>
+                            </div>
+                            
+                            <div class="engine-spec-row">
+                                <span class="spec-label">LLM_COGNITIVE:</span>
+                                <span class="spec-val" id="llm-decision">COMPUTING...</span>
+                            </div>
+
+                            <div class="engine-radar-box">
+                                <span class="radar-title">> NEWS_RADAR:</span>
+                                <div id="news-radar-feed" class="radar-feed-scroller">
+                                    <p class="radar-line">[SCANNING] Connecting Bloomberg feed terminal...</p>
+                                </div>
+                            </div>
+
+                            <div class="engine-checklist-box">
+                                <span class="checklist-title">> SWARM_CONSENSUS_LOCKS:</span>
+                                <div class="checklist-grid">
+                                    <div class="check-item"><span class="check-box checked" id="chk-tick">✓</span> MARKET_TICK</div>
+                                    <div class="check-item"><span class="check-box checked" id="chk-radar">✓</span> RADAR_SCAN</div>
+                                    <div class="check-item"><span class="check-box checked" id="chk-rl">✓</span> RL_COMPUTE</div>
+                                    <div class="check-item"><span class="check-box checked" id="chk-llm">✓</span> LLM_ANALYSIS</div>
+                                    <div class="check-item"><span class="check-box checked" id="chk-consensus">✓</span> CONSENSUS_LOCK</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CLI TERMINAL -->
+        <section id="terminal-cli" class="dashboard-widget">
+            <div class="widget-header">
+                <span class="window-title">SYSTEM_CONSOLE // INTERACTIVE_SHELL</span>
+                <span class="window-control">
+                    <span class="key-hint">Type 'help' to begin</span>
+                    <span class="dot-btn green"></span>
+                </span>
+            </div>
+            <div class="widget-body console-body" onclick="focusConsoleInput()">
+                <div id="console-output">
+                    <p class="console-welcome">> Welcome to AF-OS v3.5 Terminal.</p>
+                    <p class="console-welcome">> Authorized Session established. All operations recorded.</p>
+                    <p class="console-welcome">> Type <span class="cmd-highlight">help</span> to view available terminal actions.</p>
+                    <br>
+                </div>
+                <div class="console-input-line">
+                    <span class="console-prompt">guest@afaq-ahmad:~$</span>
+                    <input type="text" id="console-input" autofocus autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="dashboard-widget">
+            <div class="widget-header">
+                <span class="window-title">./execute_projects.sh // KERNEL_MODULES</span>
+                <span class="window-control"><span class="dot-btn red"></span><span class="dot-btn yellow"></span><span class="dot-btn green"></span></span>
+            </div>
+            <div class="widget-body">
+                <div class="project-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card" id="project-neo-chart">
+                        <div class="project-card-header">
+                            <span class="card-id">PRJ_01</span>
+                            <span class="card-status status-active">ACTIVE</span>
+                        </div>
+                        <h3>NEO Chart</h3>
+                        <p class="project-desc">AI-powered trading research engine leveraging multi-agent Swarms to perform volume-candle analysis, aggregate real-time market sentiment, and execute high-probability quantitative strategy trades.</p>
+                        <div class="project-tags">
+                            <span class="tag">Multi-Agent</span>
+                            <span class="tag">Quant Analysis</span>
+                            <span class="tag">Pine Script</span>
+                            <span class="tag">Python</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn run-btn" onclick="runProjectSimulation('neo-chart')">> RUN SIMULATION</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card" id="project-agent-rag">
+                        <div class="project-card-header">
+                            <span class="card-id">PRJ_02</span>
+                            <span class="card-status status-active">ACTIVE</span>
+                        </div>
+                        <h3>AgentRAG</h3>
+                        <p class="project-desc">Enterprise-scale Agentic RAG pipeline designed for automated ingestion and semantic indexing across diverse unstructured data streams (Slack, email, docs) with sub-second hybrid search routing.</p>
+                        <div class="project-tags">
+                            <span class="tag">RAG Pipelines</span>
+                            <span class="tag">Vector DBs</span>
+                            <span class="tag">LangGraph</span>
+                            <span class="tag">Python</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn run-btn" onclick="runProjectSimulation('agent-rag')">> RUN SIMULATION</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card" id="project-yolo-attendance">
+                        <div class="project-card-header">
+                            <span class="card-id">PRJ_03</span>
+                            <span class="card-status status-active">ACTIVE</span>
+                        </div>
+                        <h3>YOLO Attendance System</h3>
+                        <p class="project-desc">Computer vision pipeline leveraging YOLO object detection and facial recognition embeddings to automate real-time classroom attendance tracking and log secure database records.</p>
+                        <div class="project-tags">
+                            <span class="tag">YOLOv8</span>
+                            <span class="tag">Computer Vision</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">SQLite</span>
+                            <span class="tag">Facial Recognition</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn run-btn" onclick="runProjectSimulation('yolo-attendance')">> RUN SIMULATION</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card" id="project-uai-care">
+                        <div class="project-card-header">
+                            <span class="card-id">PRJ_04</span>
+                            <span class="card-status status-active">ACTIVE</span>
+                        </div>
+                        <h3>uAI Care</h3>
+                        <p class="project-desc">Adaptive clinical AI platform utilizing MedGemma to maintain persistent patient Digital Twins, forecasting health trajectories and orchestrating multi-agent safety-first care protocols.</p>
+                        <div class="project-tags">
+                            <span class="tag">Digital Twins</span>
+                            <span class="tag">Adaptive Swarms</span>
+                            <span class="tag">MedGemma</span>
+                            <span class="tag">Clinical AI</span>
+                            <span class="tag">Safety-First</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn run-btn" onclick="runProjectSimulation('uai-care')">> RUN SIMULATION</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="dashboard-widget">
+            <div class="widget-header">
+                <span class="window-title">SYS_LOGS // CHRONOLOGICAL_LOGS</span>
+                <span class="window-control"><span class="dot-btn red"></span><span class="dot-btn yellow"></span><span class="dot-btn green"></span></span>
+            </div>
+            <div class="widget-body">
+                <div class="timeline">
+                    <!-- Experience 1 -->
+                    <div class="timeline-event">
+                        <div class="event-meta">
+                            <span class="event-date">2024 - PRESENT</span>
+                            <span class="event-location">Independent Research</span>
+                        </div>
+                        <div class="event-content">
+                            <h3 class="event-title">> AI/ML Engineer (Independent Research & Systems Architect)</h3>
+                            <p class="event-tech">Stack: LLMs, Agentic Orchestration, Quant, Computer Vision, Transformers</p>
+                            <ul class="event-bullets">
+                                <li><strong>LLMs & Transformers:</strong> Architecting and fine-tuning transformer architectures, optimizing context processing, and building advanced inference systems for clinical-grade language tasks.</li>
+                                <li><strong>Agentic Orchestration:</strong> Orchestrating autonomous multi-agent systems and stateful workflows with persistent memory states to automate complex decision-making pipelines.</li>
+                                <li><strong>Quantitative Analysis (Quant):</strong> Designing high-frequency quantitative backtesting frameworks and algorithmic trading models to analyze real-time market data dynamics.</li>
+                                <li><strong>Computer Vision:</strong> Engineering robust object detection pipelines utilizing YOLO models and facial recognition embeddings for real-time tracking and database logging.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="dashboard-widget">
+            <div class="widget-header">
+                <span class="window-title">COGNITIVE_ASSETS // PARAMETER_WEIGHTS</span>
+                <span class="window-control"><span class="dot-btn red"></span><span class="dot-btn yellow"></span><span class="dot-btn green"></span></span>
+            </div>
+            <div class="widget-body">
+                <div class="skills-container">
+                    <!-- Column 1: AI & ML -->
+                    <div class="skills-group">
+                        <h4>[ AI & AGENTIC SYSTEMS ]</h4>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">Large Language Models (LLMs)</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 95%"></div>
+                            </div>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">Agentic RAG Pipelines</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">Multi-Agent Swarm Orchestration</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 92%"></div>
+                            </div>
+                            <span class="skill-percentage">92%</span>
+                        </div>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">Computer Vision (U-Net, PyTorch)</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 80%"></div>
+                            </div>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Systems & Finance -->
+                    <div class="skills-group">
+                        <h4>[ COMPUTE, SYSTEMS & FINANCE ]</h4>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">CUDA C & OpenMP</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 85%"></div>
+                            </div>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">Quantitative Analysis & Algo Trading</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 88%"></div>
+                            </div>
+                            <span class="skill-percentage">88%</span>
+                        </div>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">Linux Systems Engineering</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-meter-row">
+                            <span class="skill-name">Python / C / MedGemma</span>
+                            <div class="skill-meter-wrapper">
+                                <div class="skill-meter-fill" style="width: 95%"></div>
+                            </div>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="dashboard-widget">
+            <div class="widget-header">
+                <span class="window-title">SECURE_MAIL_DISPATCHER // SSH_TUNNEL</span>
+                <span class="window-control"><span class="dot-btn red"></span><span class="dot-btn yellow"></span><span class="dot-btn green"></span></span>
+            </div>
+            <div class="widget-body contact-grid">
+                <div class="contact-left">
+                    <form id="contact-form" onsubmit="handleMailerSubmit(event)">
+                        <input type="text" id="contact-honey" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <div class="form-row">
+                            <label for="contact-name">SENDER_ID:</label>
+                            <input type="text" id="contact-name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-row">
+                            <label for="contact-email">SENDER_SMTP:</label>
+                            <input type="email" id="contact-email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-row">
+                            <label for="contact-message">PAYLOAD:</label>
+                            <textarea id="contact-message" name="message" required placeholder="Write your connection transmission here..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="dispatch-btn">> DISPATCH TRANSMISSION</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="contact-right">
+                    <div class="contact-links">
+                        <div class="console-line">> System Connections:</div>
+                        <div class="links-list">
+                            <a href="https://www.linkedin.com/in/afaq-ahmad-283884267" target="_blank" class="connection-link">[LinkedIn]</a>
+                            <a href="https://github.com/malakafaqahmad" target="_blank" class="connection-link">[GitHub]</a>
+                            <a href="mailto:malakafaqahmad@gmail.com" class="connection-link">[Email]</a>
+                            <a href="https://www.kaggle.com/malakafaqahmad" target="_blank" class="connection-link">[Kaggle]</a>
+                            <a href="https://huggingface.co/malakafaqahmad" target="_blank" class="connection-link">[HuggingFace]</a>
+                        </div>
+                    </div>
+                    <div id="smtp-log" class="smtp-console">
+                        <p class="console-muted">SYS_STATUS: Ready for connection...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CLI Auto-complete Overlay helper or status modals -->
+    <div id="cli-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modal-title">SYSTEM EVENT</span>
+                <button class="modal-close" onclick="closeModal()">[X]</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Injected CLI response content -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Afaq Ahmad &copy; 2026 // COGNITIVE LABS SYSTEM INC. // ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
